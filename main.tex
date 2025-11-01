@@ -1,0 +1,352 @@
+\documentclass[10pt, letterpaper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=2 cm,
+    bottom=2 cm,
+    left=2 cm,
+    right=2 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={SINA MORIDA's CV},
+    pdfauthor={SINA MORIDA},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0cm}
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small SINA MORIDA - Page \thepage{} of \pageref*{LastPage}}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.3 cm
+}{
+    0.2 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+}
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\newcommand{\placelastupdatedtext}{%
+  \AddToShipoutPictureFG*{%
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in March 2025 }\hspace{\widthof{Last updated in March 2025}}
+    }}}%
+  }%
+}
+\let\hrefWithoutArrow\href
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+    \placelastupdatedtext
+
+    \begin{header}
+        \textbf{\fontsize{24 pt}{24 pt}\selectfont SINA MORIDA}
+
+        \vspace{0.3 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}Mashhad, Iran}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{mailto:sinamorida@yahoo.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}sinamorida@yahoo.com}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{tel:+98-9359540099}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm} +98-9359540099}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://linkedin.com/in/sina-morida-1607b4332}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}sina-morida}}%
+        \kern 0.25 cm%
+        \AND%
+        \kern 0.25 cm%
+        \mbox{\hrefWithoutArrow{https://github.com/sinamorida}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}sinamorida}}%
+    \end{header}
+
+    \vspace{0.3 cm}
+
+    \section{SUMMARY}
+    \begin{onecolentry}
+    A dedicated Mathematics and Applications student at Ferdowsi University, specializing in Data Science, with a strong passion for Data Science and Artificial Intelligence. Experienced in data analysis, proficient in Python programming, and well-versed in machine learning tools. Skilled in solving complex problems and deriving meaningful insights from data. Adept at working in both academic and practical environments, applying theoretical knowledge to real-world challenges. A fast learner and collaborative team player, eager to contribute to innovative projects and leverage data-driven solutions for impactful outcomes.
+    \end{onecolentry}
+
+    \section{EDUCATION}
+    \begin{twocolentry}{
+        \textit{2021 – 2025}}
+        \textbf{Ferdowsi University of Mashhad}
+        \textit{BS in Mathematics and Applications, Specialization in Computer Science}
+    \end{twocolentry}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item GPA: 16.3/20 
+            \item \textbf{Coursework:} Machine Learning, Data Science, Statistical Analysis, Mathematical Modeling
+        \end{highlights}
+    \end{onecolentry}
+
+    \section{EXPERIENCE}
+    \begin{twocolentry}{\textit{Apr 2025 – Aug 2025}}
+      \textbf{Artificial Intelligence expert}
+      \textit{pooyac}
+    \end{twocolentry}
+    \vspace{0.2cm}
+    \begin{onecolentry}
+      \begin{highlights}
+        \item Enhanced experience working with real-world datasets
+        \item Improved ability to collaborate on group projects
+        \item Gained experience in a large-scale company environment
+        \item Developed skills in report writing and project presentation
+        \item Strengthened data storytelling abilities
+      \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.5cm}
+
+    \begin{twocolentry}{\textit{Feb 2023 – Mar 2025}}
+      \textbf{Artificial Intelligence Specialist}
+      \textit{Borna Sepanta Tabas Knowledge‑based Company}
+    \end{twocolentry}
+    \vspace{0.2cm}
+    \begin{onecolentry}
+      \begin{highlights}
+        \item Increased proficiency in image‑processing libraries with Python.
+        \item Designed AI systems to automate business processes and improve productivity.
+        \item Collaborated with multidisciplinary teams to refine AI models.
+        \item Trained colleagues on fundamental AI concepts.
+        \item Taught Python to students aged 12+ and simplified AI concepts for non‑specialists.
+        \item Leveraged business intelligence to boost revenue and reduce costs.
+      \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.5cm}
+    \begin{twocolentry}{\textit{Aug 2023 – Dec 2023}}
+      \textbf{Artificial Intelligence Intern}
+      \textit{Amar Pishro}
+    \end{twocolentry}
+    \vspace{0.2cm}
+    \begin{onecolentry}
+      \begin{highlights}
+        \item Conducted advanced data analysis and predictive modeling using cutting‑edge ML algorithms.
+        \item Participated in AI strategy meetings, contributing to project decisions.
+        \item Developed and rigorously tested AI models on diverse datasets.
+        \item Assisted in drafting proposals for collaborations with government and private sectors.
+        \item Delivered impactful solutions within large‑scale AI projects.
+      \end{highlights}
+    \end{onecolentry}
+
+
+    \newpage
+
+    \section{TEACHING EXPERIENCE}
+    \textbf{Ferdowsi University of Mashhad}  
+    \begin{twocolentry}{\textit{Sep 2023 – Jun 2024}}
+       \vspace{0.10 cm}
+       \begin{itemize}
+          \item \textbf{Optimization Exercise Class Instructor}: Taught basic Python programming and mathematical libraries. Guided students in solving linear optimization problems using Python.
+       \end{itemize}
+    \end{twocolentry}
+    \begin{twocolentry}{\textit{Sep 2024 – Jun 2025}}
+       \vspace{0.10 cm}
+       \begin{itemize}
+          \item \textbf{Teaching Assistant – Calculus II}: Assisted in teaching Calculus II at the Faculty of Science. Helped students with problem-solving and understanding key concepts.
+       \end{itemize}
+    \end{twocolentry}
+    \begin{twocolentry}{\textit{Sep 2024 – Jun 2025}}
+        \vspace{0.10 cm} 
+        \begin{itemize}
+            \item \textbf{Teaching Assistant – Mathematical Coding}: Supported students in learning mathematical software. Assisted in computational problem-solving using specialized tools.
+        \end{itemize}
+    \end{twocolentry}
+
+    \section{PROFESSIONAL MEMBERSHIPS}
+     \begin{twocolentry}{\textit{2021 - 2022}}
+        \textbf{{Mathematics Scientific Association}, Member }
+        \vspace{0.10 cm}
+     \end{twocolentry}
+    \begin{twocolentry}{\textit{2022 - 2023}}
+        \textbf{{Operations Research Scientific Association}, Member }
+        \vspace{0.10 cm}
+     \end{twocolentry}
+
+    \section{PROJECTS}
+    \begin{twocolentry}{\textit{Aug 2023}}
+          \textbf{Finding missing values in past data using natural language processing techniques}
+          \vspace{0.20 cm}
+          \mbox{For: Khorasan Razavi Statistics Center}
+    \end{twocolentry}
+    \begin{onecolentry}
+        In this project, we had data with some missing values lost during extraction processes or for various reasons, and it happened to be valuable data. Moreover, we had a complete dataset from previous years similar to the current data that contained the needed missing information. In our incomplete dataset, only the address column was complete and the challenge was that the addresses of some data in the incomplete dataset differed slightly from those in the complete dataset, making it impossible to complete it using explicit programming, thus requiring the use of artificial intelligence. I used natural language processing (NLP) methods to find data with similar addresses and, if confirmed during evaluation, I replaced the missing values with the needed data from previous years.
+    \end{onecolentry}
+
+    \vspace{0.50 cm}
+
+  \begin{twocolentry}{\textit{Dec 2023}}
+    \textbf{Smart contract for flash loan lending to use for arbitrage}
+\end{twocolentry}
+\vspace{0.10 cm}
+\begin{onecolentry}
+    For: Experience and monetization from blockchain
+\end{onecolentry}
+
+\vspace{0.50 cm}
+
+\begin{twocolentry}{\textit{Jul 2024}}
+    \textbf{Finding the rotation of soil particles in soil sample images}
+\end{twocolentry}
+\vspace{0.10 cm}
+\begin{onecolentry}
+    For: Collaboration on doctoral thesis in civil engineering with a focus on soil.
+\end{onecolentry}
+
+
+    \section{COURSES AND CERTIFICATES}
+    \begin{samepage}
+        \begin{twocolentry}{
+            \textit{Aug 2022}}            
+            \textbf{Introductory Course eds-3 Data Science}
+            \vspace{0.10 cm}
+            \mbox{Institute: ICDS Mashhad}
+        \end{twocolentry}
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \href{https://icds.ai/s/index.php/Certificates/index/c60b1e3a-5440-11ed-ae45-040300000000}{Certificate}
+        \end{onecolentry}
+    \end{samepage}
+
+    \section{SOFT SKILLS}
+    \begin{itemize}
+        \item Problem-solving skills
+        \item Collaboration on group projects
+        \item Fast learning
+        \item Flexibility
+    \end{itemize}
+
+    \newpage
+
+    \section{TECHNICAL SKILLS}
+    \begin{onecolentry}
+      \textbf{Languages:} Python, SQL, Solidity, Java, C++, MATLAB, JavaScript, Bash
+    \end{onecolentry}
+    \vspace{0.2 cm}
+    \begin{onecolentry}
+      \textbf{Technical Tools and Frameworks:} 
+    \begin{itemize}
+        \item Developing smart contracts using Solidity for EVM-compatible blockchains.
+        \item Conducting blockchain analysis and research.
+        \item Implementing algorithmic trading strategies with Python and JavaScript.
+        \item Utilizing mathematical software for educational and research purposes.
+        \item Writing and optimizing scripts for Linux Bash.
+        \item Analyzing and optimizing smart contract performance.
+        \item Implementing security measures in blockchain and smart contract development.
+        \item Automating tasks and processes with Python and Bash scripting.
+    \end{itemize}
+    \end{onecolentry}
+
+    \section{REFERENCES}
+    \begin{itemize}
+        \item \textbf{Dr. Seyyed Hashem Tabasi} \\
+        Professor at Ferdowsi University of Mashhad  \\
+        Email: hashemtabasi@um.ac.ir  \\
+        Phone: +98-9944048300
+    \end{itemize}
+
+\end{document}
