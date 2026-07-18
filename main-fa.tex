@@ -1,0 +1,411 @@
+% !TEX program = xelatex
+% نسخه فارسی رزومه — برای رندر از XeLaTeX استفاده کنید:
+%   xelatex main-fa.tex && xelatex main-fa.tex
+% پیش‌نیاز: فونت Vazirmatn (در صورت نبود، در دستور \settextfont نام فونت دیگری مانند
+% «XB Niloofar» یا «IRANSans» را جایگزین کنید)
+
+\documentclass[10pt, a4paper]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=2 cm,
+    bottom=2 cm,
+    left=2 cm,
+    right=2 cm,
+    footskip=1.0 cm,
+]{geometry}
+\usepackage{etoolbox}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 79, 144}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={رزومه سینا موریدا},
+    pdfauthor={سینا موریدا},
+    pdfcreator={XeLaTeX},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{ifthen}
+\usepackage{needspace}
+
+% xepersian باید آخرین پکیج بارگذاری شود
+\usepackage{xepersian}
+\settextfont{Vazirmatn}
+\setlatintextfont{Latin Modern Roman}
+\setdigitfont{Vazirmatn}
+
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+
+\makeatletter
+\let\ps@customFooterStyle\ps@plain
+\patchcmd{\ps@customFooterStyle}{\thepage}{
+    \color{gray}\textit{\small سینا موریدا — صفحه \thepage{} از \pageref*{LastPage}}
+}{}{}
+\makeatother
+\pagestyle{customFooterStyle}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    -1pt
+}{
+    0.3 cm
+}{
+    0.2 cm
+}
+
+\renewcommand\labelitemi{$\circ$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        rightmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0.2 cm}{0.2 cm}
+}{
+    \end{adjustwidth}
+}
+
+% ورودی دوستونه سازگار با راست‌به‌چپ: عنوان در راست، تاریخ در چپ
+\newcommand{\entryheader}[2]{%
+    \begin{onecolentry}
+        \begin{tabular*}{\linewidth}{@{}p{\dimexpr\linewidth-4.7cm\relax}@{\extracolsep{\fill}}>{\raggedleft\arraybackslash}p{4.5cm}@{}}
+            #1 & \textit{#2} \\
+        \end{tabular*}
+    \end{onecolentry}
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+
+\begin{document}
+
+    \begin{header}
+        \textbf{\fontsize{24 pt}{24 pt}\selectfont سینا موریدا}
+
+        \vspace{0.3 cm}
+
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faMapMarker*}\hspace*{0.13cm}مشهد، ایران}%
+        \hspace{0.5 cm}%
+        \mbox{\hrefWithoutArrow{mailto:sinamorida@yahoo.com}{\color{black}{\footnotesize\faEnvelope[regular]}\hspace*{0.13cm}\lr{sinamorida@yahoo.com}}}%
+        \hspace{0.5 cm}%
+        \mbox{\hrefWithoutArrow{tel:+98-9359540099}{\color{black}{\footnotesize\faPhone*}\hspace*{0.13cm}\lr{+98-9359540099}}}%
+        \hspace{0.5 cm}%
+        \mbox{\hrefWithoutArrow{https://linkedin.com/in/sina-morida-1607b4332}{\color{black}{\footnotesize\faLinkedinIn}\hspace*{0.13cm}\lr{sina-morida}}}%
+        \hspace{0.5 cm}%
+        \mbox{\hrefWithoutArrow{https://github.com/sinamorida}{\color{black}{\footnotesize\faGithub}\hspace*{0.13cm}\lr{sinamorida}}}%
+    \end{header}
+
+    \vspace{0.3 cm}
+
+    \section{خلاصه}
+
+    \begin{onecolentry}
+    مهندس هوش مصنوعی و توسعه‌دهنده فول‌استک با تخصص در هوش مصنوعی مولد، مدل‌های زبانی بزرگ (\lr{LLM})، عامل‌های هوشمند (\lr{AI Agents}) و علم داده. دارای تجربه در طراحی و استقرار اپلیکیشن‌های هوش مصنوعی در سطح محصول، پلتفرم‌های \lr{CRM} هوشمند و سیستم‌های اتوماسیون مبتنی بر هوش مصنوعی با استفاده از \lr{Python}، \lr{Go} و \lr{TypeScript}. دارای پیشینه قوی در یادگیری ماشین، معماری بک‌اند، یکپارچه‌سازی \lr{API} و توسعه نرم‌افزارهای مقیاس‌پذیر، با اشتیاق به تبدیل پژوهش‌های هوش مصنوعی به محصولات واقعی.
+    \end{onecolentry}
+
+    \section{تحصیلات}
+
+    \entryheader{\textbf{دانشگاه فردوسی مشهد} — کارشناسی ریاضیات و کاربردها، گرایش علوم کامپیوتر}{۲۰۲۱ – ۲۰۲۵}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+        \begin{highlights}
+            \item \textbf{دروس گذرانده:} یادگیری ماشین، علم داده، تحلیل آماری، مدل‌سازی ریاضی
+        \end{highlights}
+    \end{onecolentry}
+
+\section{مهارت‌های فنی}
+
+\begin{onecolentry}
+\textbf{زبان‌های برنامه‌نویسی:}
+\begin{itemize}
+    \item \lr{Python}، \lr{Go (Golang)}، \lr{TypeScript}، \lr{JavaScript}، \lr{SQL}، \lr{Solidity}
+\end{itemize}
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{onecolentry}
+\textbf{هوش مصنوعی و یادگیری ماشین:}
+\begin{itemize}
+    \item هوش مصنوعی مولد، مدل‌های زبانی بزرگ (\lr{LLM})، عامل‌های هوشمند، سیستم‌های چندعاملی، تولید تقویت‌شده با بازیابی (\lr{RAG})، مهندسی پرامپت
+    \item یادگیری ماشین، یادگیری عمیق، پردازش زبان طبیعی (\lr{NLP})، مدل‌سازی پیش‌بینانه، بهینه‌سازی مدل
+    \item مسلط به فریم‌ورک‌های مدرن هوش مصنوعی، اکوسیستم‌های \lr{LLM} و به‌کارگیری سریع فناوری‌های نوظهور هوش مصنوعی
+\end{itemize}
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{onecolentry}
+\textbf{علم داده و تحلیل:}
+\begin{itemize}
+    \item تحلیل داده، تحلیل آماری، مهندسی ویژگی، مدل‌سازی پیش‌بینانه، تحلیل سری‌های زمانی
+    \item پیش‌پردازش داده، یادگیری با داده‌های نامتوازن، ارزیابی مدل، تفسیرپذیری مدل، مصورسازی داده
+    \item باتجربه در کتابخانه‌های مدرن علم داده و اکوسیستم‌های تحلیلی از جمله \lr{Pandas}، \lr{NumPy} و فناوری‌های مرتبط
+\end{itemize}
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{onecolentry}
+\textbf{مهندسی نرم‌افزار و توسعه بک‌اند:}
+\begin{itemize}
+    \item توسعه اپلیکیشن فول‌استک، معماری نرم‌افزار، معماری بک‌اند، طراحی \lr{API}های \lr{RESTful}
+    \item اپلیکیشن‌های وب مبتنی بر هوش مصنوعی، یکپارچه‌سازی سیستم‌ها، توسعه داشبورد، طراحی رابط کاربری واکنش‌گرا
+    \item احراز هویت و کنترل دسترسی، کنترل دسترسی مبتنی بر نقش (\lr{RBAC})، سیستم‌های بلادرنگ (\lr{SSE})، ورکرهای پس‌زمینه (\lr{Cron Jobs})
+    \item مسلط به فناوری‌های مدرن وب و فریم‌ورک‌های بک‌اند از جمله \lr{Next.js}، \lr{React}، \lr{FastAPI}، \lr{Go}، \lr{Prisma ORM}، \lr{SQL} و فناوری‌های مرتبط
+\end{itemize}
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{onecolentry}
+\textbf{دواپس و زیرساخت:}
+\begin{itemize}
+    \item \lr{Linux}، \lr{Docker}، \lr{Git}، \lr{GitHub}، استقرار اپلیکیشن، کانتینرسازی
+    \item پیکربندی سرور، \lr{Reverse Proxy}، یکپارچه‌سازی سیستم‌ها، بهینه‌سازی کارایی
+    \item باتجربه در ابزارهای مدرن دواپس و فرایندهای استقرار، از جمله \lr{Caddy} و محیط‌های کانتینری
+\end{itemize}
+\end{onecolentry}
+
+\vspace{0.2 cm}
+
+\begin{onecolentry}
+\textbf{بلاک‌چین و وب۳:}
+\begin{itemize}
+    \item توسعه قرارداد هوشمند، توسعه \lr{Web3}، پروتکل‌های \lr{DeFi}، یکپارچه‌سازی با صرافی‌های غیرمتمرکز (\lr{DEX})
+    \item سیستم‌های بین‌زنجیره‌ای، راهکارهای \lr{Flash Loan} و آربیتراژ، تحلیل داده‌های بلاک‌چین
+    \item باتجربه در زیرساخت بلاک‌چین، پردازش داده‌های درون‌زنجیره‌ای و اکوسیستم‌های \lr{Web3}
+\end{itemize}
+\end{onecolentry}
+
+    \newpage
+
+    \section{پروژه‌ها}
+
+    \vspace{0.3 cm}
+
+\entryheader{\textbf{پلتفرم \lr{CRM} مبتنی بر هوش مصنوعی}}{۲۰۲۶}
+
+\begin{onecolentry}
+\begin{highlights}
+\item طراحی و توسعه یک پلتفرم \lr{CRM} در سطح محصول با استفاده از \lr{Next.js}، \lr{TypeScript}، \lr{Prisma ORM} و \lr{SQLite}.
+\item ساخت سیستم مدیریت سرنخ فروش با کمک هوش مصنوعی شامل امتیازدهی هوشمند سرنخ‌ها، گردش کار کانبان با قابلیت کشیدن و رها کردن، و داشبوردهای تحلیلی.
+\item یکپارچه‌سازی هوش مصنوعی \lr{Gemini} برای مربی‌گری فروش، شبیه‌سازی مکالمه و دستیار هوشمند مشتری.
+\item پیاده‌سازی \lr{RBAC}، مدیریت تقویم، ورکرهای زمان‌بندی‌شده پس‌زمینه، خروجی \lr{CSV}، اعلان‌ها و پشتیبانی کامل از چیدمان راست‌به‌چپ و واکنش‌گرا.
+\end{highlights}
+\end{onecolentry}
+
+    \vspace{0.3 cm}
+
+\entryheader{\textbf{پلتفرم دیجیتال مارکتینگ مبتنی بر هوش مصنوعی}}{۲۰۲۶}
+
+\begin{onecolentry}
+\begin{highlights}
+\item طراحی و توسعه یک پلتفرم سبک بازاریابی مبتنی بر هوش مصنوعی با زبان \lr{Go} و معماری تک‌باینری.
+\item یکپارچه‌سازی مدل‌های \lr{OpenAI} و \lr{Gemini} برای ارائه ۲۳ قابلیت تخصصی بازاریابی هوشمند با پاسخ‌دهی جریانی بلادرنگ (\lr{SSE}).
+\item توسعه احراز هویت، مدیریت کاربران، داشبورد مدیریتی، مدیریت سهمیه مصرف و ذخیره‌سازی مبتنی بر \lr{JSON}.
+\item کانتینرسازی اپلیکیشن با \lr{Docker} و \lr{Caddy Reverse Proxy} برای استقرار ساده و قابلیت حمل.
+\end{highlights}
+\end{onecolentry}
+
+    \vspace{0.3 cm}
+
+\entryheader{\textbf{یابنده آربیتراژ صرافی‌های متمرکز} \href{https://github.com/sinamorida/cex-arbitrage-finder}{\lr{[GitHub]}}}{۲۰۲۴ – ۲۰۲۵}
+
+\begin{onecolentry}
+\begin{highlights}
+\item توسعه یک سیستم بلادرنگ پایش فرصت‌های آربیتراژ ارز دیجیتال با استفاده از \lr{API} صرافی‌ها و تحلیل خودکار بازار.
+\item ساخت پایپ‌لاین‌های داده برای جمع‌آوری، پردازش و مقایسه قیمت‌ها میان چندین صرافی متمرکز.
+\item طراحی سازوکارهای قابل‌پیکربندی برای شناسایی فرصت‌ها و هشداردهی در سناریوهای معاملاتی سودآور.
+\end{highlights}
+\end{onecolentry}
+
+    \vspace{0.3 cm}
+
+\entryheader{\textbf{سیستم پیش‌بینی \lr{ADHD}} \href{https://github.com/sinamorida/adhd-prediction}{\lr{[GitHub]}}}{۲۰۲۴}
+
+\begin{onecolentry}
+\begin{highlights}
+\item توسعه مدل‌های یادگیری ماشین برای پیش‌بینی \lr{ADHD} با تحلیل سیگنال‌های \lr{EEG} و تکنیک‌های مهندسی ویژگی.
+\item پردازش و تحلیل داده‌های عصب‌شناختی با استفاده از \lr{MNE} و \lr{Scikit-learn} برای مدل‌سازی پیش‌بینانه.
+\item ارزیابی چندین الگوریتم یادگیری ماشین و تکنیک‌های مصورسازی برای بهبود کارایی و تفسیرپذیری مدل.
+\end{highlights}
+\end{onecolentry}
+
+    \vspace{0.3 cm}
+
+\entryheader{\textbf{ربات آربیتراژ بین‌زنجیره‌ای} \href{https://github.com/sinamorida/cross-chain-Arbitrage}{\lr{[GitHub]}}}{۲۰۲۵}
+
+\begin{onecolentry}
+\begin{highlights}
+\item توسعه یک سیستم خودکار آربیتراژ بین‌زنجیره‌ای برای پایش و شناسایی فرصت‌های سودآور میان صرافی‌های غیرمتمرکز.
+\item یکپارچه‌سازی زیرساخت \lr{Web3}، قراردادهای هوشمند و منابع داده درون‌زنجیره‌ای برای تحلیل بلادرنگ بازار.
+\item طراحی سرویس‌های ماژولار بلاک‌چینی با تمرکز بر اجرای تراکنش، بهینه‌سازی هزینه گس و معماری مقیاس‌پذیر.
+\end{highlights}
+\end{onecolentry}
+
+    \vspace{0.3 cm}
+
+\entryheader{\textbf{سیستم بینایی هوشمند} \href{https://github.com/sinamorida/smart-vision-system}{\lr{[GitHub]}}}{۲۰۲۳}
+
+\begin{onecolentry}
+\begin{highlights}
+\item توسعه یک سیستم بینایی کامپیوتری برای تشخیص بلادرنگ اشیا با استفاده از \lr{YOLOv8} و \lr{OpenCV}.
+\item یکپارچه‌سازی قابلیت‌های پردازش لبه با \lr{Raspberry Pi} برای کاربردهای کمکی هوشمند.
+\item بهینه‌سازی پایپ‌لاین پردازش تصویر برای استنتاج بلادرنگ روی دستگاه‌های با منابع محدود.
+\end{highlights}
+\end{onecolentry}
+
+    \newpage
+
+    \section{سوابق شغلی}
+
+    \entryheader{\textbf{مهندس هوش مصنوعی و توسعه‌دهنده فول‌استک} — \textit{موسسه امین}}{اکتبر ۲۰۲۵ – اکنون}
+    \vspace{0.2cm}
+    \begin{onecolentry}
+\begin{highlights}
+\item معماری و توسعه اپلیکیشن‌های وب مبتنی بر هوش مصنوعی با استفاده از \lr{Next.js}، \lr{TypeScript}، \lr{Go} و فناوری‌های مدرن بک‌اند.
+\item طراحی و پیاده‌سازی یک پلتفرم \lr{CRM} هوشمند با یکپارچه‌سازی مدل‌های زبانی بزرگ برای مربی‌گری فروش، اتوماسیون گردش کار و تعامل با مشتری.
+\item ساخت سرویس‌های بک‌اند مقیاس‌پذیر، \lr{API}های \lr{RESTful}، سیستم‌های احراز هویت و کنترل دسترسی مبتنی بر نقش (\lr{RBAC}).
+\item توسعه داشبوردهای تحلیلی، ابزارهای گزارش‌گیری و راهکارهای اتوماسیون کسب‌وکار برای مدیریت فروش و عملیات.
+\item همکاری با تیم‌های چندتخصصی برای تحویل نرم‌افزار در سطح محصول، از طراحی سیستم تا استقرار.
+\end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.5cm}
+
+    \entryheader{\textbf{کارشناس هوش مصنوعی} — \textit{پویاک}}{آوریل ۲۰۲۵ – اوت ۲۰۲۵}
+    \vspace{0.2cm}
+    \begin{onecolentry}
+\begin{highlights}
+\item طراحی و پیاده‌سازی پایپ‌لاین‌های پیش‌پردازش و پاک‌سازی داده برای مجموعه‌داده‌های بزرگ‌مقیاس کسب‌وکاری.
+\item تحلیل داده‌های کنتورهای هوشمند آب با تکنیک‌های آماری و علم داده برای استخراج بینش‌های کاربردی.
+\item توسعه گزارش‌های تحلیلی، داشبوردها و مصورسازی‌ها برای پشتیبانی از تصمیم‌گیری عملیاتی و کسب‌وکاری.
+\item همکاری با تیم‌های مهندسی و کسب‌وکار برای بهبود کیفیت داده و استقرار گردش‌کارهای تحلیلی.
+\end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.5cm}
+
+    \entryheader{\textbf{متخصص هوش مصنوعی} — \textit{شرکت دانش‌بنیان برنا سپنتا طبس}}{فوریه ۲۰۲۳ – مارس ۲۰۲۵}
+    \vspace{0.2cm}
+    \begin{onecolentry}
+\begin{highlights}
+\item طراحی و توسعه راهکارهای هوش مصنوعی برای بینایی کامپیوتری و اتوماسیون فرایندهای کسب‌وکار.
+\item ساخت مدل‌های یادگیری ماشین و پایپ‌لاین‌های پردازش داده با \lr{Python} و فریم‌ورک‌های مدرن هوش مصنوعی.
+\item همکاری با تیم‌های چندتخصصی برای طراحی، ارزیابی و استقرار اپلیکیشن‌های مبتنی بر هوش مصنوعی.
+\end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.5cm}
+
+    \entryheader{\textbf{کارآموز هوش مصنوعی} — \textit{آمار پیشرو}}{اوت ۲۰۲۳ – دسامبر ۲۰۲۳}
+    \vspace{0.2cm}
+    \begin{onecolentry}
+\begin{highlights}
+\item توسعه مدل‌های یادگیری ماشین برای تحلیل پیش‌بینانه و تصمیم‌گیری داده‌محور.
+\item انجام پیش‌پردازش داده، مهندسی ویژگی و ارزیابی مدل روی مجموعه‌داده‌های واقعی.
+\item مشارکت در پژوهش‌های هوش مصنوعی، مستندسازی فنی و طراحی راهکار برای پروژه‌های صنعتی.
+\end{highlights}
+    \end{onecolentry}
+
+\section{سوابق تدریس}
+
+\entryheader{\textbf{دستیار آموزشی — ریاضی عمومی ۲} — \textit{دانشگاه فردوسی مشهد}}{سپتامبر ۲۰۲۴ – ژوئن ۲۰۲۵}
+
+\vspace{0.1cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item کمک به دانشجویان کارشناسی در درک مفاهیم پایه حساب دیفرانسیل و انتگرال از طریق جلسات حل تمرین و کلاس‌های رفع اشکال.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.3cm}
+
+\entryheader{\textbf{دستیار آموزشی — برنامه‌نویسی ریاضی} — \textit{دانشگاه فردوسی مشهد}}{سپتامبر ۲۰۲۴ – ژوئن ۲۰۲۵}
+
+\vspace{0.1cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item تدریس برنامه‌نویسی \lr{Python}، کتابخانه‌های محاسبات ریاضی و تکنیک‌های حل مسئله محاسباتی.
+\end{highlights}
+\end{onecolentry}
+
+\vspace{0.3cm}
+
+\entryheader{\textbf{دستیار آموزشی — بهینه‌سازی} — \textit{دانشگاه فردوسی مشهد}}{سپتامبر ۲۰۲۳ – ژوئن ۲۰۲۴}
+
+\vspace{0.1cm}
+
+\begin{onecolentry}
+\begin{highlights}
+\item برگزاری جلسات حل تمرین شامل تکنیک‌های بهینه‌سازی، برنامه‌ریزی خطی و مدل‌سازی ریاضی مبتنی بر \lr{Python}.
+\end{highlights}
+\end{onecolentry}
+    \vspace{0.10 cm}
+
+    \section{دوره‌ها و گواهینامه‌ها}
+    \begin{samepage}
+        \entryheader{\textbf{دوره مقدماتی علم داده \lr{eds-3}} — موسسه: \lr{ICDS} مشهد}{اوت ۲۰۲۲}
+        \vspace{0.10 cm}
+        \begin{onecolentry}
+            \href{https://icds.ai/s/index.php/Certificates/index/c60b1e3a-5440-11ed-ae45-040300000000}{مشاهده گواهینامه}
+        \end{onecolentry}
+    \end{samepage}
+
+\section{مهارت‌های نرم}
+
+\begin{onecolentry}
+\begin{highlights}
+    \item \textbf{حل مسئله و تفکر تحلیلی:} توانایی قوی در تحلیل مسائل پیچیده فنی، شکستن آن‌ها به اجزای قابل‌مدیریت و ارائه راهکارهای داده‌محور.
+
+    \item \textbf{یادگیری مستمر و انطباق‌پذیری:} یادگیرنده سریع با توانایی به‌کارگیری سریع فناوری‌ها، فریم‌ورک‌ها و اکوسیستم‌های نوظهور هوش مصنوعی.
+
+    \item \textbf{پژوهش و نوآوری:} باتجربه در کاوش فناوری‌های جدید، آزمودن رویکردهای هوش مصنوعی و تبدیل ایده‌ها به راهکارهای عملی.
+
+    \item \textbf{همکاری و ارتباطات:} تجربه مؤثر در کار با تیم‌های چندتخصصی، اشتراک‌گذاری دانش فنی و ترجمه مفاهیم پیچیده به راهکارهای قابل‌فهم.
+
+    \item \textbf{مسئولیت‌پذیری و ابتکار عمل:} توانمند در پیشبرد مستقل پروژه‌ها از مرحله طراحی و پژوهش اولیه تا پیاده‌سازی و استقرار.
+\end{highlights}
+\end{onecolentry}
+
+    \section{معرف‌ها}
+    \begin{itemize}
+        \item \textbf{دکتر سید هاشم طبسی} \\
+        استاد دانشگاه فردوسی مشهد \\
+        ایمیل: \lr{hashemtabasi@um.ac.ir} \\
+        تلفن: \lr{+98-9944048300}
+    \end{itemize}
+
+\end{document}
